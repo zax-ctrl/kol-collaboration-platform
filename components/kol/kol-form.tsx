@@ -87,7 +87,23 @@ const DELIVERABLE_TAG_OPTIONS = [
   { id: 'Podcast', label: 'Podcast' },
 ] as const;
 
-function getDefaultValues(profile?: { id: string; name: string; category: string | null; avatar_url: string | null; platform_links: { instagram?: string }; fans_metrics: { instagram?: number; facebook?: number; youtube?: number }; engagement_metrics?: { instagram?: { engagement_rate?: number }; facebook?: { engagement_rate?: number }; youtube?: { view_rate?: number } }; audience_data: { gender_ratio?: { male?: number; female?: number }; age_distribution?: Record<string, number> }; internal_note: string | null; portfolio_urls?: string[]; past_collaborations?: { client_name: string; project_name: string }[]; bio?: string | null } | null): KolFormValues {
+function getDefaultValues(profile?: {
+  id: string;
+  name: string;
+  category: string | null;
+  avatar_url: string | null;
+  platform_links: { instagram?: string };
+  fans_metrics: { instagram?: number; facebook?: number; youtube?: number };
+  engagement_metrics?: { instagram?: { engagement_rate?: number }; facebook?: { engagement_rate?: number }; youtube?: { view_rate?: number } };
+  audience_data: { gender_ratio?: { male?: number; female?: number }; age_distribution?: Record<string, number> };
+  internal_note: string | null;
+  portfolio_urls?: string[];
+  past_collaborations?: { client_name: string; project_name: string }[];
+  bio?: string | null;
+  default_cost_price?: number | null;
+  default_quote_price?: number | null;
+  default_package_description?: string | null;
+} | null): KolFormValues {
   if (!profile) {
     return {
       name: '', category: '美妝', gender: '', tags: '', contact_email: '', mailing_address: '',
@@ -119,9 +135,11 @@ function getDefaultValues(profile?: { id: string; name: string; category: string
     audience_male_pct: gr?.male ?? '',
     audience_female_pct: gr?.female ?? '',
     audience_primary_age: primaryAge,
-    internal_cost: '', external_quote: '', estimated_views_min: '', estimated_views_max: '', recent_views_3m: '',
+    internal_cost: profile.default_cost_price ?? '',
+    external_quote: profile.default_quote_price ?? '',
+    estimated_views_min: '', estimated_views_max: '', recent_views_3m: '',
     portfolio_links: profile.portfolio_urls?.join('\n') ?? '',
-    deliverable_tags: [], package_description: '', internal_note: profile.internal_note ?? '',
+    deliverable_tags: [], package_description: profile.default_package_description ?? '', internal_note: profile.internal_note ?? '',
     past_collaborations: profile.past_collaborations ?? [], bio: profile.bio ?? '',
   };
 }
@@ -203,6 +221,7 @@ export function KOLForm({ profileId }: KOLFormProps) {
         values.gender === 'male' || values.gender === 'female' || values.gender === 'other'
           ? values.gender
           : undefined;
+      const numOpt = (v: unknown) => (v === '' || v == null ? undefined : Number(v));
       const payload = {
         name: values.name,
         avatar_url: avatarUrl ?? null,
@@ -219,6 +238,9 @@ export function KOLForm({ profileId }: KOLFormProps) {
         portfolio_urls: portfolio_urls?.length ? portfolio_urls : undefined,
         past_collaborations: past_collaborations.length ? past_collaborations : undefined,
         bio: values.bio?.trim() || null,
+        default_cost_price: numOpt(values.internal_cost) ?? null,
+        default_quote_price: numOpt(values.external_quote) ?? null,
+        default_package_description: values.package_description?.trim() || null,
       };
 
       if (isEdit && profileId) {

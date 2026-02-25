@@ -143,6 +143,12 @@ export interface Profile {
   past_collaborations?: PastCollaboration[];
   /** 人選的資訊介紹（簡介／經歷） */
   bio?: string | null;
+  /** 參考：內部成本（用於 KOL 主檔預填，實際以專案合作為準） */
+  default_cost_price?: number | null;
+  /** 參考：對外報價（用於 KOL 主檔預填，實際以專案合作為準） */
+  default_quote_price?: number | null;
+  /** 參考：方案說明（用於 KOL 主檔預填，實際以專案合作為準） */
+  default_package_description?: string | null;
   created_at: string;
   updated_at: string;
 }

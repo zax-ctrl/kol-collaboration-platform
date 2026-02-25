@@ -1,7 +1,7 @@
 import { ReactNode } from 'react';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
-import { Users, Plus, FolderOpen, GitCompare } from 'lucide-react';
+import { Users, Plus, FolderOpen, GitCompare, BarChart3, Filter } from 'lucide-react';
 
 export default function InternalLayout({
   children,
@@ -16,7 +16,19 @@ export default function InternalLayout({
             <span className="font-semibold text-lg text-amber-700/90">內部管理</span>
             <span className="text-muted-foreground text-sm">| KOL 協作平台 · PM 使用</span>
           </div>
-          <nav className="flex items-center gap-2">
+          <nav className="flex items-center gap-2 flex-wrap">
+            <Link href="/internal/dashboard">
+              <Button variant="ghost" size="sm">
+                <BarChart3 className="w-4 h-4 mr-1" />
+                數據
+              </Button>
+            </Link>
+            <Link href="/internal/screen">
+              <Button variant="ghost" size="sm">
+                <Filter className="w-4 h-4 mr-1" />
+                篩選配對
+              </Button>
+            </Link>
             <Link href="/internal/campaigns">
               <Button variant="ghost" size="sm">
                 <FolderOpen className="w-4 h-4 mr-1" />
